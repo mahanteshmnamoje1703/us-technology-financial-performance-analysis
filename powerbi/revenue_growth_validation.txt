@@ -1,0 +1,18 @@
+Revenue growth scaling check
+
+The uploaded data/processed/annual_financials.csv stores revenue_growth_pct in percentage points:
+- AAPL FY2022 = 7.7938
+- AMZN FY2022 = 9.3995
+- NVDA FY2025 = 114.2034
+
+If Power BI imports those values unchanged, use this measure and format it as Percentage:
+
+Revenue Growth % =
+DIVIDE(AVERAGE(annual_financials[revenue_growth_pct]), 100)
+
+Do not multiply these CSV values by 100. Before changing the PBIX, inspect the imported field in Data view:
+- If it is 7.7938, divide by 100 in the measure.
+- If it is 0.077938, use the value directly and format as Percentage.
+- If it is 0.00077938, the import/query has incorrectly divided by 10,000; fix the Power Query transformation or reimport the final CSV rather than compensating with a misleading measure.
+
+After correction, AAPL FY2022 should display 7.79%, AMZN FY2022 9.40%, and NVDA FY2025 114.20%.

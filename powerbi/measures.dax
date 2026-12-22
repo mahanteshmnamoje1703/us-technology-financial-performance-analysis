@@ -1,0 +1,30 @@
+-- Assumes the imported table is named annual_financials.
+Total Revenue = SUM(annual_financials[revenue])
+
+Total Net Income = SUM(annual_financials[net_income])
+
+Total Operating Cash Flow = SUM(annual_financials[operating_cash_flow])
+
+Total Free Cash Flow = SUM(annual_financials[free_cash_flow])
+
+Net Profit Margin % =
+DIVIDE([Total Net Income], [Total Revenue], BLANK())
+
+Operating Margin % =
+DIVIDE(
+    SUM(annual_financials[operating_income]),
+    [Total Revenue],
+    BLANK()
+)
+
+Revenue Growth % =
+VAR CurrentFY = MAX(annual_financials[fiscal_year])
+VAR CurrentRevenue =
+    CALCULATE([Total Revenue], annual_financials[fiscal_year] = CurrentFY)
+VAR PriorRevenue =
+    CALCULATE(
+        [Total Revenue],
+        FILTER(ALL(annual_financials[fiscal_year]), annual_financials[fiscal_year] = CurrentFY - 1)
+    )
+RETURN
+    DIVIDE(CurrentRevenue - PriorRevenue, PriorRevenue, BLANK())
